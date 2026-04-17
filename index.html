@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Daniel Suriao — LogicForge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0d12;
+      --surface: #111520;
+      --border: #1e2535;
+      --accent: #00f5c4;
+      --accent2: #ff5f40;
+      --text: #e2e8f0;
+      --muted: #64748b;
+      --mono: 'Share Tech Mono', monospace;
+      --sans: 'DM Sans', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,245,196,.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,245,196,.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 4rem;
+      border-bottom: 1px solid var(--border);
+      background: rgba(10,13,18,.85);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      text-decoration: none;
+    }
+
+    /* LogicForge chip icon (SVG inline) */
+    .nav-logo-icon {
+      width: 32px;
+      height: 32px;
+      flex-shrink: 0;
+    }
+
+    .nav-logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .nav-logo-name {
+      font-family: var(--mono);
+      font-size: .95rem;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 2px;
+    }
+
+    .nav-logo-tagline {
+      font-family: var(--mono);
+      font-size: .55rem;
+      color: var(--accent);
+      letter-spacing: 2px;
+    }
+
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      font-family: var(--mono);
+      font-size: .78rem;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 1px;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* ── HERO ── */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 0 4rem;
+      z-index: 1;
+    }
+
+    .hero-content { max-width: 700px; }
+
+    .hero-label {
+      font-family: var(--mono);
+      font-size: .75rem;
+      color: var(--accent);
+      letter-spacing: 3px;
+      margin-bottom: .5rem;
+      opacity: 0;
+      animation: fadeUp .6s .2s forwards;
+    }
+
+    /* LogicForge hero badge */
+    .hero-company {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      background: rgba(0,245,196,.07);
+      border: 1px solid rgba(0,245,196,.2);
+      border-radius: 3px;
+      padding: .35rem .85rem;
+      margin-bottom: 1.2rem;
+      opacity: 0;
+      animation: fadeUp .6s .3s forwards;
+    }
+
+    .hero-company-icon {
+      width: 18px;
+      height: 18px;
+    }
+
+    .hero-company-label {
+      font-family: var(--mono);
+      font-size: .72rem;
+      color: var(--accent);
+      letter-spacing: 2px;
+    }
+
+    .hero-company-sep {
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: .7rem;
+    }
+
+    .hero-company-tagline {
+      font-family: var(--mono);
+      font-size: .65rem;
+      color: var(--muted);
+      letter-spacing: 1.5px;
+    }
+
+    .hero-name {
+      font-size: clamp(3rem, 7vw, 6rem);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -2px;
+      opacity: 0;
+      animation: fadeUp .6s .4s forwards;
+    }
+
+    .hero-name span { color: var(--accent); }
+
+    .hero-tagline {
+      margin-top: 1.5rem;
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 520px;
+      opacity: 0;
+      animation: fadeUp .6s .6s forwards;
+    }
+
+    .hero-cta {
+      margin-top: 2.5rem;
+      display: flex;
+      gap: 1rem;
+      opacity: 0;
+      animation: fadeUp .6s .8s forwards;
+    }
+
+    .btn {
+      font-family: var(--mono);
+      font-size: .8rem;
+      letter-spacing: 1px;
+      padding: .75rem 1.8rem;
+      border-radius: 2px;
+      text-decoration: none;
+      transition: all .2s;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0a0d12;
+      border: 1px solid var(--accent);
+    }
+    .btn-primary:hover { background: transparent; color: var(--accent); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    .circuit-deco {
+      position: absolute;
+      right: 4rem;
+      top: 50%;
+      transform: translateY(-50%);
+      opacity: .15;
+      width: 340px;
+      pointer-events: none;
+    }
+
+    /* ── SECTION BASE ── */
+    section {
+      position: relative;
+      z-index: 1;
+      padding: 6rem 4rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      margin-bottom: 3.5rem;
+    }
+
+    .section-number {
+      font-family: var(--mono);
+      font-size: .75rem;
+      color: var(--accent);
+      letter-spacing: 2px;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -1px;
+    }
+
+    .section-line {
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ── ABOUT ── */
+    #about { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .about-text p { color: var(--muted); margin-bottom: 1rem; }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .stat-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1.5rem;
+      transition: border-color .2s;
+    }
+
+    .stat-card:hover { border-color: var(--accent); }
+
+    .stat-number {
+      font-family: var(--mono);
+      font-size: 2rem;
+      color: var(--accent);
+      display: block;
+    }
+
+    .stat-label {
+      font-size: .8rem;
+      color: var(--muted);
+      letter-spacing: 1px;
+    }
+
+    /* ── SKILLS ── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .skill-category {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1.5rem;
+      transition: border-color .25s, transform .25s;
+    }
+
+    .skill-category:hover { border-color: var(--accent); transform: translateY(-4px); }
+
+    .skill-cat-title {
+      font-family: var(--mono);
+      font-size: .75rem;
+      color: var(--accent);
+      letter-spacing: 2px;
+      margin-bottom: 1rem;
+    }
+
+    .skill-tags { display: flex; flex-wrap: wrap; gap: .5rem; }
+
+    .tag {
+      font-family: var(--mono);
+      font-size: .7rem;
+      padding: .3rem .7rem;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      color: var(--muted);
+      transition: all .2s;
+    }
+    .tag:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ── PROJECTS ── */
+    #projects { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 2rem;
+      transition: border-color .25s, transform .25s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .3s;
+    }
+
+    .project-card:hover::before { transform: scaleX(1); }
+    .project-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+
+    .project-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1rem;
+    }
+
+    .project-icon { font-size: 1.8rem; }
+
+    .project-links { display: flex; gap: .75rem; }
+
+    .project-links a {
+      font-family: var(--mono);
+      font-size: .7rem;
+      color: var(--muted);
+      text-decoration: none;
+      border: 1px solid var(--border);
+      padding: .25rem .6rem;
+      border-radius: 2px;
+      transition: all .2s;
+    }
+
+    .project-links a:hover { color: var(--accent); border-color: var(--accent); }
+
+    .project-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: .5rem;
+    }
+
+    .project-desc {
+      font-size: .88rem;
+      color: var(--muted);
+      margin-bottom: 1.2rem;
+      line-height: 1.7;
+    }
+
+    .project-tags { display: flex; flex-wrap: wrap; gap: .4rem; }
+
+    .project-tag {
+      font-family: var(--mono);
+      font-size: .65rem;
+      padding: .2rem .55rem;
+      background: rgba(0,245,196,.07);
+      color: var(--accent);
+      border-radius: 2px;
+    }
+
+    .project-card.featured {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .project-card.featured::before { background: var(--accent2); }
+    .project-card.featured:hover { border-color: var(--accent2); }
+
+    .featured-badge {
+      font-family: var(--mono);
+      font-size: .65rem;
+      color: var(--accent2);
+      letter-spacing: 2px;
+      margin-bottom: .5rem;
+    }
+
+    .featured-visual {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+    }
+
+    /* ── CONTACT ── */
+    .contact-inner {
+      max-width: 640px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .contact-inner p { color: var(--muted); margin-bottom: 2rem; }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .contact-link {
+      font-family: var(--mono);
+      font-size: .8rem;
+      padding: .8rem 1.6rem;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 1px;
+      transition: all .2s;
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+    }
+
+    .contact-link:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ── FOOTER ── */
+    footer {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      padding: 2rem 4rem;
+      border-top: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: .75rem;
+      color: var(--muted);
+    }
+
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: .4rem;
+      opacity: .5;
+    }
+
+    .footer-chip {
+      width: 18px;
+      height: 18px;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .6s, transform .6s;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { gap: 1.2rem; }
+      section { padding: 4rem 1.5rem; }
+      #hero { padding: 0 1.5rem; }
+      .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .project-card.featured { grid-template-columns: 1fr; }
+      .circuit-deco { display: none; }
+    }
+
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      .projects-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">
+    <!-- LogicForge chip icon -->
+    <svg class="nav-logo-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="8" y="8" width="24" height="24" rx="3" fill="#1a2540" stroke="#00f5c4" stroke-width="1.5"/>
+      <!-- pins top -->
+      <line x1="14" y1="8" x2="14" y2="4" stroke="#00f5c4" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="20" y1="8" x2="20" y2="4" stroke="#00f5c4" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="26" y1="8" x2="26" y2="4" stroke="#00f5c4" stroke-width="1.5" stroke-linecap="round"/>
+      <!-- pins bottom -->
+      <line x1="14" y1="32" x2="14" y2="36" stroke="#00f5c4" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="20" y1="32" x2="20" y2="36" stroke="#00f5c4" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="26" y1="32" x2="26" y2="36" stroke="#00f5c4" stroke-width="1.5" stroke-linecap="round"/>
+      <!-- pins left -->
+      <line x1="8" y1="14" x2="4" y2="14" stroke="#00f5c4" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="8" y1="20" x2="4" y2="20" stroke="#00f5c4" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="8" y1="26" x2="4" y2="26" stroke="#00f5c4" stroke-width="1.5" stroke-linecap="round"/>
+      <!-- pins right -->
+      <line x1="32" y1="14" x2="36" y2="14" stroke="#00f5c4" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="32" y1="20" x2="36" y2="20" stroke="#00f5c4" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="32" y1="26" x2="36" y2="26" stroke="#00f5c4" stroke-width="1.5" stroke-linecap="round"/>
+      <!-- inner gear circle -->
+      <circle cx="20" cy="20" r="5" stroke="#00f5c4" stroke-width="1.5" fill="none"/>
+      <circle cx="20" cy="20" r="2" fill="#00f5c4"/>
+    </svg>
+    <div class="nav-logo-text">
+      <span class="nav-logo-name">LOGICFORGE</span>
+      <span class="nav-logo-tagline">Code · Circuit · Create</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">about</a></li>
+    <li><a href="#skills">skills</a></li>
+    <li><a href="#projects">projects</a></li>
+    <li><a href="#contact">contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-content">
+    <p class="hero-label">// computer engineering student</p>
+
+    <!-- LogicForge badge -->
+    <div class="hero-company">
+      <svg class="hero-company-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="8" y="8" width="24" height="24" rx="3" fill="#1a2540" stroke="#00f5c4" stroke-width="1.5"/>
+        <line x1="14" y1="8" x2="14" y2="4" stroke="#00f5c4" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="20" y1="8" x2="20" y2="4" stroke="#00f5c4" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="26" y1="8" x2="26" y2="4" stroke="#00f5c4" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="14" y1="32" x2="14" y2="36" stroke="#00f5c4" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="20" y1="32" x2="20" y2="36" stroke="#00f5c4" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="26" y1="32" x2="26" y2="36" stroke="#00f5c4" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="8" y1="14" x2="4" y2="14" stroke="#00f5c4" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="8" y1="20" x2="4" y2="20" stroke="#00f5c4" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="8" y1="26" x2="4" y2="26" stroke="#00f5c4" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="32" y1="14" x2="36" y2="14" stroke="#00f5c4" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="32" y1="20" x2="36" y2="20" stroke="#00f5c4" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="32" y1="26" x2="36" y2="26" stroke="#00f5c4" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="20" cy="20" r="5" stroke="#00f5c4" stroke-width="1.5" fill="none"/>
+        <circle cx="20" cy="20" r="2" fill="#00f5c4"/>
+      </svg>
+      <span class="hero-company-label">LOGICFORGE</span>
+      <span class="hero-company-sep">·</span>
+      <span class="hero-company-tagline">Code · Circuit · Create</span>
+    </div>
+
+    <h1 class="hero-name">Daniel<br><span>Suriao</span></h1>
+    <p class="hero-tagline">I build circuits, develop software, and bridge hardware with code — driven by a deep interest in how technology works from the ground up.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#projects">View Projects</a>
+      <a class="btn btn-outline" href="#contact">Get in Touch</a>
+    </div>
+  </div>
+
+  <svg class="circuit-deco" viewBox="0 0 340 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect x="150" y="150" width="40" height="40" rx="4" stroke="#00f5c4" stroke-width="2"/>
+    <line x1="80" y1="170" x2="150" y2="170" stroke="#00f5c4" stroke-width="1.5"/>
+    <line x1="190" y1="170" x2="260" y2="170" stroke="#00f5c4" stroke-width="1.5"/>
+    <line x1="170" y1="80" x2="170" y2="150" stroke="#00f5c4" stroke-width="1.5"/>
+    <line x1="170" y1="190" x2="170" y2="260" stroke="#00f5c4" stroke-width="1.5"/>
+    <circle cx="80" cy="170" r="6" fill="#00f5c4" opacity=".6"/>
+    <circle cx="260" cy="170" r="6" fill="#00f5c4" opacity=".6"/>
+    <circle cx="170" cy="80" r="6" fill="#00f5c4" opacity=".6"/>
+    <circle cx="170" cy="260" r="6" fill="#00f5c4" opacity=".6"/>
+    <line x1="80" y1="170" x2="40" y2="170" stroke="#00f5c4" stroke-width="1" stroke-dasharray="4 4"/>
+    <line x1="260" y1="170" x2="300" y2="170" stroke="#00f5c4" stroke-width="1" stroke-dasharray="4 4"/>
+    <line x1="170" y1="80" x2="170" y2="40" stroke="#00f5c4" stroke-width="1" stroke-dasharray="4 4"/>
+    <line x1="170" y1="260" x2="170" y2="300" stroke="#00f5c4" stroke-width="1" stroke-dasharray="4 4"/>
+    <rect x="110" y="110" width="20" height="20" rx="2" stroke="#00f5c4" stroke-width="1" opacity=".5"/>
+    <rect x="210" y="110" width="20" height="20" rx="2" stroke="#ff5f40" stroke-width="1" opacity=".5"/>
+    <rect x="110" y="210" width="20" height="20" rx="2" stroke="#ff5f40" stroke-width="1" opacity=".5"/>
+    <rect x="210" y="210" width="20" height="20" rx="2" stroke="#00f5c4" stroke-width="1" opacity=".5"/>
+    <line x1="130" y1="120" x2="150" y2="150" stroke="#00f5c4" stroke-width="1" opacity=".4"/>
+    <line x1="210" y1="120" x2="190" y2="150" stroke="#ff5f40" stroke-width="1" opacity=".4"/>
+    <line x1="130" y1="220" x2="150" y2="190" stroke="#ff5f40" stroke-width="1" opacity=".4"/>
+    <line x1="210" y1="220" x2="190" y2="190" stroke="#00f5c4" stroke-width="1" opacity=".4"/>
+    <circle cx="170" cy="170" r="80" stroke="#00f5c4" stroke-width="1" stroke-dasharray="6 8" opacity=".15"/>
+    <circle cx="170" cy="170" r="130" stroke="#00f5c4" stroke-width="1" stroke-dasharray="3 12" opacity=".08"/>
+  </svg>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-header reveal">
+    <span class="section-number">01</span>
+    <h2 class="section-title">About Me</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>I am a 2nd-year Computer Engineering student with a strong interest in both hardware design and software development. I am particularly passionate about understanding how systems work at a fundamental level — from circuit design to application programming.</p>
+      <p>My technical experience spans electronic circuit construction, PCB design, and programming across multiple languages. I enjoy working on projects that combine hardware and software to solve real-world problems.</p>
+      <p>Currently seeking opportunities to apply and expand my skills through internships, collaborations, and hands-on engineering projects.</p>
+    </div>
+    <div class="about-stats reveal">
+      <div class="stat-card">
+        <span class="stat-number">6+</span>
+        <span class="stat-label">PROJECTS BUILT</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number">2nd</span>
+        <span class="stat-label">YEAR STUDENT</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number">3</span>
+        <span class="stat-label">LANGUAGES KNOWN</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number">CPE</span>
+        <span class="stat-label">PROGRAM</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header reveal">
+    <span class="section-number">02</span>
+    <h2 class="section-title">Skills & Tools</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-category reveal">
+      <div class="skill-cat-title">// hardware & pcb</div>
+      <div class="skill-tags">
+        <span class="tag">EasyEDA</span>
+        <span class="tag">Multisim</span>
+        <span class="tag">PCB Wizard</span>
+        <span class="tag">PCB Design</span>
+        <span class="tag">Soldering</span>
+        <span class="tag">Oscilloscope</span>
+        <span class="tag">Multimeter</span>
+      </div>
+    </div>
+    <div class="skill-category reveal">
+      <div class="skill-cat-title">// programming</div>
+      <div class="skill-tags">
+        <span class="tag">C++</span>
+        <span class="tag">Python</span>
+        <span class="tag">Java</span>
+        <span class="tag">SQL</span>
+      </div>
+    </div>
+    <div class="skill-category reveal">
+      <div class="skill-cat-title">// domains</div>
+      <div class="skill-tags">
+        <span class="tag">Circuit Design</span>
+        <span class="tag">Power Electronics</span>
+        <span class="tag">Signal Transmission</span>
+        <span class="tag">Database Systems</span>
+        <span class="tag">App Development</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-header reveal">
+    <span class="section-number">03</span>
+    <h2 class="section-title">Projects</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="projects-grid">
+
+    <div class="project-card featured reveal">
+      <div>
+        <div class="featured-badge">// FEATURED PROJECT</div>
+        <div class="project-title" style="font-size:1.4rem; margin-bottom:.75rem;">Student Budget Tracker App</div>
+        <p class="project-desc">A collaborative desktop application developed with a team to help students manage and monitor their personal finances. Built with a fully functional SQL database backend for storing, retrieving, and analyzing budget entries. Features include expense categorization, budget summaries, and transaction history.</p>
+        <div class="project-tags">
+          <span class="project-tag">Java</span>
+          <span class="project-tag">SQL</span>
+          <span class="project-tag">Database Design</span>
+          <span class="project-tag">App Development</span>
+        </div>
+      </div>
+      <div class="featured-visual">💰</div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-top">
+        <span class="project-icon">⚡</span>
+        <div class="project-links"></div>
+      </div>
+      <div class="project-title">Regulated Power Supply</div>
+      <p class="project-desc">Designed and built a regulated DC power supply capable of delivering stable output voltage. Involved transformer selection, rectifier design, filtering, and voltage regulation using PCB design tools.</p>
+      <div class="project-tags">
+        <span class="project-tag">EasyEDA</span>
+        <span class="project-tag">PCB Design</span>
+        <span class="project-tag">Power Electronics</span>
+        <span class="project-tag">Circuit Design</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-top">
+        <span class="project-icon">🔊</span>
+        <div class="project-links"></div>
+      </div>
+      <div class="project-title">Audio Amplifier</div>
+      <p class="project-desc">Constructed an audio amplifier circuit designed to boost low-level audio signals to drive a speaker. Simulated and verified the design in Multisim before physical implementation on a custom PCB.</p>
+      <div class="project-tags">
+        <span class="project-tag">Multisim</span>
+        <span class="project-tag">PCB Wizard</span>
+        <span class="project-tag">Analog Circuits</span>
+        <span class="project-tag">Signal Amplification</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-top">
+        <span class="project-icon">💧</span>
+        <div class="project-links"></div>
+      </div>
+      <div class="project-title">Water Level Indicator</div>
+      <p class="project-desc">Built an electronic water level indicator using sensor probes and a transistor-based detection circuit. Provides visual LED indication of water levels — useful for tanks and reservoirs.</p>
+      <div class="project-tags">
+        <span class="project-tag">Sensor Design</span>
+        <span class="project-tag">Circuit Design</span>
+        <span class="project-tag">EasyEDA</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-top">
+        <span class="project-icon">🌬️</span>
+        <div class="project-links"></div>
+      </div>
+      <div class="project-title">Wind Energy Harvester</div>
+      <p class="project-desc">Designed a small-scale wind energy harvesting system that converts kinetic wind energy into usable electrical energy. Explored generator coil winding, rectification, and energy storage principles.</p>
+      <div class="project-tags">
+        <span class="project-tag">Energy Harvesting</span>
+        <span class="project-tag">Power Electronics</span>
+        <span class="project-tag">Circuit Design</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-top">
+        <span class="project-icon">📻</span>
+        <div class="project-links"></div>
+      </div>
+      <div class="project-title">AM Transmitter & Receiver</div>
+      <p class="project-desc">Built a functional AM (Amplitude Modulation) transmitter and receiver pair. Designed the modulation and demodulation circuits from scratch, demonstrating fundamental RF and signal transmission principles.</p>
+      <div class="project-tags">
+        <span class="project-tag">RF Design</span>
+        <span class="project-tag">Signal Transmission</span>
+        <span class="project-tag">Multisim</span>
+        <span class="project-tag">Analog Circuits</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header reveal">
+    <span class="section-number">04</span>
+    <h2 class="section-title">Get in Touch</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="contact-inner reveal">
+    <p>I'm open to internships, collaborations, and any interesting engineering or software projects. Feel free to reach out!</p>
+    <div class="contact-links">
+      <a class="contact-link" href="mailto:danielsuriao@claude.ai">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg>
+        Email Me
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">
+    <svg class="footer-chip" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="8" y="8" width="24" height="24" rx="3" fill="#1a2540" stroke="#00f5c4" stroke-width="1.5"/>
+      <line x1="14" y1="8" x2="14" y2="4" stroke="#00f5c4" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="20" y1="8" x2="20" y2="4" stroke="#00f5c4" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="26" y1="8" x2="26" y2="4" stroke="#00f5c4" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="14" y1="32" x2="14" y2="36" stroke="#00f5c4" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="20" y1="32" x2="20" y2="36" stroke="#00f5c4" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="26" y1="32" x2="26" y2="36" stroke="#00f5c4" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="8" y1="14" x2="4" y2="14" stroke="#00f5c4" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="8" y1="20" x2="4" y2="20" stroke="#00f5c4" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="8" y1="26" x2="4" y2="26" stroke="#00f5c4" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="32" y1="14" x2="36" y2="14" stroke="#00f5c4" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="32" y1="20" x2="36" y2="20" stroke="#00f5c4" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="32" y1="26" x2="36" y2="26" stroke="#00f5c4" stroke-width="1.5" stroke-linecap="round"/>
+      <circle cx="20" cy="20" r="5" stroke="#00f5c4" stroke-width="1.5" fill="none"/>
+      <circle cx="20" cy="20" r="2" fill="#00f5c4"/>
+    </svg>
+    <span style="font-family: var(--mono); font-size: .7rem; color: var(--muted); letter-spacing: 1px;">LOGICFORGE</span>
+  </div>
+  <span>// built by Daniel Suriao · 2025 · Computer Engineering</span>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
